@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Orleans Volunteer Opportunities</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .filters-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        select, input {
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-clear {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+        }
+
+        .btn-clear:hover {
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .results-header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .results-count {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .opportunities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 25px;
+        }
+
+        .opportunity-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+
+        .opportunity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .opportunity-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .organization {
+            font-size: 1.1rem;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-section {
+            margin-bottom: 15px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 5px;
+        }
+
+        .detail-content {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .contact-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+
+        .no-results {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .opportunities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>New Orleans Volunteer Opportunities</h1>
+            <p>Find meaningful ways to give back to your community</p>
+        </div>
+
+        <div class="filters-section">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label for="category">Category</label>
+                    <select id="category">
+                        <option value="">All Categories</option>
+                        <option value="Affordable Housing & Homelessness">Affordable Housing & Homelessness</option>
+                        <option value="Youth Programs">Youth Programs</option>
+                        <option value="Home Construction & Storm Protection">Home Construction & Storm Protection</option>
+                        <option value="Climate Change, Environmental & Recycling">Climate Change, Environmental & Recycling</option>
+                        <option value="Food Assistance & Community Gardens">Food Assistance & Community Gardens</option>
+                        <option value="Harm Reduction and Teens">Harm Reduction and Teens</option>
+                        <option value="Women's Health">Women's Health</option>
+                        <option value="Drug Prevention and Substance Abuse">Drug Prevention and Substance Abuse</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="Art Programming">Art Programming</option>
+                        <option value="Coastal Restoration">Coastal Restoration</option>
+                        <option value="Special Needs">Special Needs</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="commitment">Commitment Level</label>
+                    <select id="commitment">
+                        <option value="">All Commitment Levels</option>
+                        <option value="One-time">One-time</option>
+                        <option value="Flexible">Flexible</option>
+                        <option value="Ongoing">Ongoing</option>
+                        <option value="Event-based">Event-based</option>
+                        <option value="Short-term">Short-term</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="location">Location Preference</label>
+                    <select id="location">
+                        <option value="">All Locations</option>
+                        <option value="In-person">In-person</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Flexible">Flexible</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="search-controls">
+                <input type="text" id="searchText" placeholder="Search by organization, skills, or interests...">
+                <button class="btn" onclick="filterOpportunities()">Search</button>
+                <button class="btn btn-clear" onclick="clearFilters()">Clear All</button>
+            </div>
+        </div>
+
+        <div class="results-header">
+            <div class="results-count" id="resultsCount">Loading opportunities...</div>
+        </div>
+
+        <div id="opportunitiesContainer" class="opportunities-grid">
+            <!-- Opportunities will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+        const opportunities = [
+            // Affordable Housing & Homelessness
+            {
+                category: "Affordable Housing & Homelessness",
+                organization: "Covenant House New Orleans",
+                title: "Clothing Room Volunteer",
+                skills: "Organizational skills, sorting donations",
+                interests: "Working with youth, providing essential needs",
+                availability: "Flexible during open hours",
+                location: "In-person: 611 N Rampart St",
+                commitment: "Flexible",
+                contact: "volunteer@covenanthousenola.org",
+                website: "https://www.covenanthousenola.org/volunteer/"
+            },
+            {
+                category: "Affordable Housing & Homelessness",
+                organization: "Covenant House New Orleans",
+                title: "Tutoring & Job Readiness",
+                skills: "Tutoring experience, homework help",
+                interests: "Supporting youth education & job readiness",
+                availability: "Regular schedule (at least 6-month commitment for direct interaction)",
+                location: "In-person: 611 N Rampart St",
+                commitment: "Ongoing",
+                contact: "volunteer@covenanthousenola.org",
+                website: "https://www.covenanthousenola.org/volunteer/"
+            },
+            {
+                category: "Affordable Housing & Homelessness",
+                organization: "Covenant House New Orleans",
+                title: "Care Package Prep & Delivery",
+                skills: "Organizational skills, prepping kits, transportation for delivery",
+                interests: "Providing essential needs, supporting off-site residents",
+                availability: "Flexible, can be group activity",
+                location: "In-person prep, some off-site delivery",
+                commitment: "Flexible",
+                contact: "volunteer@covenanthousenola.org",
+                website: "https://www.covenanthousenola.org/volunteer/"
+            },
+            {
+                category: "Affordable Housing & Homelessness",
+                organization: "Covenant House New Orleans",
+                title: "Move Krewe (Facility Moving)",
+                skills: "Ability to move large objects, access to mid-sized vehicle",
+                interests: "Community improvement, supporting facility needs",
+                availability: "Flexible, likely ad-hoc",
+                location: "In-person: 611 N Rampart St",
+                commitment: "One-time",
+                contact: "volunteer@covenanthousenola.org",
+                website: "https://www.covenanthousenola.org/volunteer/"
+            },
+            {
+                category: "Affordable Housing & Homelessness",
+                organization: "Covenant House New Orleans",
+                title: "Prepare & Share a Meal",
+                skills: "Cooking/catering skills (for groups)",
+                interests: "Providing essential needs, supporting youth",
+                availability: "Group scheduling",
+                location: "In-person: 611 N Rampart St",
+                commitment: "One-time",
+                contact: "volunteer@covenanthousenola.org",
+                website: "https://www.covenanthousenola.org/volunteer/"
+            },
+            {
+                category: "Affordable Housing & Homelessness",
+                organization: "Covenant House New Orleans",
+                title: "Physical Service Projects",
+                skills: "Manual labor (painting, cleaning, gardening)",
+                interests: "Community improvement, facility upkeep",
+                availability: "Weekdays (9 AM-12 PM, 12 PM-3 PM)",
+                location: "In-person: 611 N Rampart St",
+                commitment: "One-time",
+                contact: "volunteer@covenanthousenola.org",
+                website: "https://www.covenanthousenola.org/volunteer/"
+            },
+            {
+                category: "Affordable Housing & Homelessness",
+                organization: "New Orleans Mission",
+                title: "Meal Service (Serving Food)",
+                skills: "Compassion, willingness to serve",
+                interests: "Working with the homeless, providing basic needs",
+                availability: "Flexible, often daily",
+                location: "In-person: 1134 Baronne St",
+                commitment: "Flexible",
+                contact: "volunteer@neworleansmission.org",
+                website: "https://neworleansmission.org/"
+            },
+            {
+                category: "Affordable Housing & Homelessness",
+                organization: "New Orleans Mission",
+                title: "Bible Study Leader",
+                skills: "Bible knowledge, leadership skills",
+                interests: "Faith-based ministry, spiritual guidance",
+                availability: "Flexible, often regular schedule",
+                location: "In-person: 1134 Baronne St",
+                commitment: "Ongoing",
+                contact: "volunteer@neworleansmission.org",
+                website: "https://neworleansmission.org/"
+            },
+            {
+                category: "Affordable Housing & Homelessness",
+                organization: "New Orleans Mission",
+                title: "Clothing/Donation Sorting",
+                skills: "Organizational skills",
+                interests: "Providing essential needs",
+                availability: "Flexible",
+                location: "In-person: 1134 Baronne St",
+                commitment: "Flexible",
+                contact: "volunteer@neworleansmission.org",
+                website: "https://neworleansmission.org/"
+            },
+            {
+                category: "Affordable Housing & Homelessness",
+                organization: "New Orleans Mission",
+                title: "Outreach (Under the Bridge)",
+                skills: "Compassion, ability to interact with unhoused individuals",
+                interests: "Direct service, reaching vulnerable populations",
+                availability: "Flexible, often includes meal delivery",
+                location: "In-person (specific outreach locations)",
+                commitment: "Flexible",
+                contact: "volunteer@neworleansmission.org",
+                website: "https://neworleansmission.org/"
+            },
+            {
+                category: "Affordable Housing & Homelessness",
+                organization: "Grace at the Green Light",
+                title: "Serving Breakfast",
+                skills: "General assistance",
+                interests: "Directly serving unhoused, providing basic needs",
+                availability: "Daily (6:15 AM – 7:45 AM)",
+                location: "In-person: St. Jude Community Center (400 N. Rampart St)",
+                commitment: "Flexible",
+                contact: "grace@graceatthegreenlight.org",
+                website: "https://graceatthegreenlight.org/volunteer/"
+            },
+            {
+                category: "Affordable Housing & Homelessness",
+                organization: "Grace at the Green Light",
+                title: "Handing Out Water",
+                skills: "General assistance",
+                interests: "Directly serving unhoused, providing basic needs",
+                availability: "Afternoons (11:00 AM - 1:00 PM, especially summer)",
+                location: "In-person: Under the 110 (I-10 overpass)",
+                commitment: "Flexible",
+                contact: "grace@graceatthegreenlight.org",
+                website: "https://graceatthegreenlight.org/volunteer/"
+            },
+            {
+                category: "Affordable Housing & Homelessness",
+                organization: "Grace at the Green Light",
+                title: "Raising Awareness/Fundraising",
+                skills: "Public speaking/panhandling",
+                interests: "Raising awareness about homelessness, fundraising",
+                availability: "Group scheduling, requires advance notice",
+                location: "In-person (specific locations)",
+                commitment: "One-time",
+                contact: "grace@graceatthegreenlight.org",
+                website: "https://graceatthegreenlight.org/volunteer/"
+            },
+            {
+                category: "Affordable Housing & Homelessness",
+                organization: "Grace at the Green Light",
+                title: "Gathering/Assembling Care Bags",
+                skills: "Organizational skills",
+                interests: "Providing basic necessities (hygiene, socks, t-shirts)",
+                availability: "Flexible",
+                location: "Remote/off-site (for assembly), in-person drop-off",
+                commitment: "Flexible",
+                contact: "grace@graceatthegreenlight.org",
+                website: "https://graceatthegreenlight.org/volunteer/"
+            },
+            {
+                category: "Affordable Housing & Homelessness",
+                organization: "Jericho Road Episcopal Housing Initiative",
+                title: "Blight Eradication/Cleanup",
+                skills: "Physical labor",
+                interests: "Affordable housing, community improvement, environmental causes",
+                availability: "Flexible, likely project-based",
+                location: "In-person (various community locations)",
+                commitment: "One-time",
+                contact: "development@jerichohousing.org",
+                website: "https://jerichohousing.org/volunteer/"
+            },
+
+            // Youth Programs
+            {
+                category: "Youth Programs",
+                organization: "New Orleans Recreation Development Commission (NORDC)",
+                title: "Athletic Coach (Various Sports)",
+                skills: "Coaching experience, positive role model, teaching sportsmanship, character, discipline, teamwork",
+                interests: "Youth athletics, community recreation, providing positive role models",
+                availability: "Year-round needs, attend clinics/trainings/meetings",
+                location: "In-person: Various NORDC parks and facilities",
+                commitment: "Ongoing",
+                contact: "volunteer@nola.gov",
+                website: "https://nordc.org/volunteer/"
+            },
+            {
+                category: "Youth Programs",
+                organization: "New Orleans Recreation Development Commission (NORDC)",
+                title: "Rec Center Volunteer (Admin, Program Instruction/Assist)",
+                skills: "Administrative assistance, program instructing, program assistance",
+                interests: "Community recreation, youth programs",
+                availability: "Short-term and long-term opportunities",
+                location: "In-person: Various NORDC recreation centers",
+                commitment: "Flexible",
+                contact: "volunteer@nola.gov",
+                website: "https://nordc.org/volunteer/"
+            },
+            {
+                category: "Youth Programs",
+                organization: "826 New Orleans",
+                title: "Afterschool Tutor",
+                skills: "Passion for working with kids, belief in youth potential and creativity",
+                interests: "Youth writing, storytelling, publication, creative expression, literacy development",
+                availability: "Mondays - Thursdays, 3:30 PM - 6:00 PM (recurring weekly commitment)",
+                location: "In-person: 1750 St. Bernard Ave",
+                commitment: "Ongoing",
+                contact: "Check website for specific volunteer application",
+                website: "https://826neworleans.org/volunteer/"
+            },
+            {
+                category: "Youth Programs",
+                organization: "YAYA (Young Aspirations Young Artists)",
+                title: "Arts Workshop/Program Support",
+                skills: "Assistance with art workshops, event support, mentorship for young artists, administrative tasks, studio organization",
+                interests: "Visual arts, creative entrepreneurship, youth development through art, community arts",
+                availability: "Flexible, depends on program needs/events",
+                location: "In-person: YAYA Arts Center",
+                commitment: "Flexible",
+                contact: "(Inquire directly via website contact)",
+                website: "https://www.yayainc.org/"
+            },
+            {
+                category: "Youth Programs",
+                organization: "Youth Empowerment Project (YEP)",
+                title: "Mentor (YEP Mentors Program)",
+                skills: "Ability to connect with youth (ages 8-21), help set/achieve goals, ensure access to basic needs/resources, coordinate care",
+                interests: "Supporting at-risk youth, juvenile justice reform, community-based mentoring, educational support, job training",
+                availability: "3 to 5 times a week (significant, regular commitment)",
+                location: "In-person: Serving Orleans and Jefferson Parishes (Central City, New Orleans East, St. Charles Parish)",
+                commitment: "Ongoing",
+                contact: "(Inquire directly via website contact form)",
+                website: "https://www.youthempowermentproject.org/yepmentors"
+            },
+
+            // Home Construction & Storm Protection
+            {
+                category: "Home Construction & Storm Protection",
+                organization: "New Orleans Area Habitat for Humanity (NOAHH)",
+                title: "Construction Site Volunteer",
+                skills: "No prior experience necessary; hammering, framing, painting, landscaping",
+                interests: "Affordable homeownership, community preservation, disaster recovery, hands-on building",
+                availability: "One or more full days, on-site at assigned times",
+                location: "In-person: Construction sites all over New Orleans",
+                commitment: "Flexible",
+                contact: "volunteer@habitat-nola.org, (504) 609-3339",
+                website: "https://habitat-nola.org/get-involved/volunteer/volunteer-faqs/"
+            },
+            {
+                category: "Home Construction & Storm Protection",
+                organization: "New Orleans Area Habitat for Humanity (NOAHH)",
+                title: "ReStore Volunteer",
+                skills: "Assisting with donation pickups, unloading/processing donations, customer service, merchandising, stocking shelves, pricing inventory, organizing, furniture/appliance repair, DIY projects",
+                interests: "Reducing landfill waste, supporting affordable housing",
+                availability: "Flexible",
+                location: "In-person: 2900 Elysian Fields Ave",
+                commitment: "Flexible",
+                contact: "volunteer@habitat-nola.org, (504) 609-3339",
+                website: "https://habitat-nola.org/get-involved/volunteer/volunteer-faqs/"
+            },
+            {
+                category: "Home Construction & Storm Protection",
+                organization: "Rebuilding Together New Orleans (RTNO)",
+                title: "Construction/Repair Volunteer",
+                skills: "No construction experience necessary; exterior/interior painting, installing ADA grab bars",
+                interests: "Preserving affordable homeownership, assisting vulnerable homeowners, community revitalization",
+                availability: "Monday-Friday, 9:00 AM - 4:00 PM",
+                location: "In-person: Various project sites across New Orleans",
+                commitment: "Short-term",
+                contact: "info@rtno.org",
+                website: "https://www.rtno.org/volunteer-opportunities"
+            },
+            {
+                category: "Home Construction & Storm Protection",
+                organization: "lowernine.org",
+                title: "Construction Crew Volunteer",
+                skills: "All skill levels welcome; framing, insulating, sheetrocking, tiling, painting, siding",
+                interests: "Post-Katrina rebuilding, community resilience, direct impact on homeowners, Lower Ninth Ward revitalization",
+                availability: "Tuesday - Saturday, 8:00 AM - 4:00 PM (minimum two full days)",
+                location: "In-person: Lower Ninth Ward of New Orleans",
+                commitment: "Short-term",
+                contact: "volunteer@lowernine.org, (504) 278-1240",
+                website: "https://lowernine.org/volunteer/"
+            },
+            {
+                category: "Home Construction & Storm Protection",
+                organization: "SBP (formerly St. Bernard Project)",
+                title: "Hands-on Rebuilding/Construction Volunteer",
+                skills: "Hands-on construction/rebuilding, working alongside AmeriCorps members",
+                interests: "Disaster recovery, helping low-income, elderly, disabled, veteran, underinsured/uninsured homeowners, creating affordable housing, community resilience",
+                availability: "Varies by disaster recovery location and specific projects",
+                location: "In-person: Specific project sites in New Orleans and other disaster-affected communities",
+                commitment: "Short-term",
+                contact: "Check website for specific volunteer application",
+                website: "https://www.sbpusa.org/build/"
+            },
+
+            // Climate Change, Environmental & Recycling
+            {
+                category: "Climate Change, Environmental & Recycling",
+                organization: "Green Light New Orleans",
+                title: "Rain Barrel Preparation/Decoration",
+                skills: "General hands-on ability, creativity (for decorating)",
+                interests: "Energy efficiency, combating subsidence and flooding, urban gardening",
+                availability: "Tuesdays, Wednesdays, Fridays, Saturdays (Year-round)",
+                location: "In-person: New Orleans",
+                commitment: "Flexible",
+                contact: "volunteer@greenlightneworleans.org",
+                website: "https://www.greenlightneworleans.org/volunteerapply.html"
+            },
+            {
+                category: "Climate Change, Environmental & Recycling",
+                organization: "Coalition to Restore Coastal Louisiana (CRCL)",
+                title: "Coastal Restoration (Planting)",
+                skills: "Physical labor (planting trees/marsh grasses)",
+                interests: "Rebuilding coastal Louisiana, wetlands restoration, environmental conservation",
+                availability: "Listed upcoming events, flexible for groups",
+                location: "In-person: Coastal restoration sites",
+                commitment: "Event-based",
+                contact: "Check website for event sign-up",
+                website: "https://www.crcl.org/volunteer/"
+            },
+            {
+                category: "Climate Change, Environmental & Recycling",
+                organization: "Coalition to Restore Coastal Louisiana (CRCL)",
+                title: "Oyster Reef Deployment Support",
+                skills: "Physical labor (shoveling oyster shell into bags), potentially comfortable on a boat",
+                interests: "Oyster reef deployment, coastal restoration, environmental conservation",
+                availability: "Listed upcoming events, flexible for groups",
+                location: "In-person: Coastal restoration sites",
+                commitment: "Event-based",
+                contact: "Check website for event sign-up",
+                website: "https://www.crcl.org/volunteer/"
+            },
+            {
+                category: "Climate Change, Environmental & Recycling",
+                organization: "New Orleans City Park",
+                title: "Urban Forest Support Initiative",
+                skills: "Trail clearing, removing invasive species (vines, saplings), identifying native trees, using hand saws, loppers, hand-pruners",
+                interests: "Forestry, environmental conservation, park maintenance",
+                availability: "Varies",
+                location: "In-person: Within New Orleans City Park",
+                commitment: "Flexible",
+                contact: "Check website for sign-up",
+                website: "https://neworleanscitypark.org/support-your-park/volunteer/"
+            },
+            {
+                category: "Climate Change, Environmental & Recycling",
+                organization: "Young Leadership Council (YLC) Recycles",
+                title: "Recycling Event Support",
+                skills: "General assistance at events, educating on recycling, communication, organization",
+                interests: "Promoting green living, recycling, reducing waste, eco-friendly habits, civic engagement",
+                availability: "Flexible, based on event calendar",
+                location: "In-person: Various events across New Orleans",
+                commitment: "Event-based",
+                contact: "recycles@ylcnola.org",
+                website: "https://www.ylcnola.org/ylc-recycle"
+            },
+
+            // Food Assistance & Community Gardens
+            {
+                category: "Food Assistance & Community Gardens",
+                organization: "Second Harvest Food Bank",
+                title: "Food Sorting & Repack",
+                skills: "Organizational skills, packing food",
+                interests: "Fighting hunger, food distribution, warehouse logistics",
+                availability: "Monday-Friday, 7:30am-9:30am; 10:00am-12:00pm; 1:00pm-2:30pm",
+                location: "In-person: New Orleans Facility",
+                commitment: "Flexible",
+                contact: "getinvolved@no-hunger.org",
+                website: "https://no-hunger.org/volunteer-faqs/"
+            },
+            {
+                category: "Food Assistance & Community Gardens",
+                organization: "Second Harvest Food Bank",
+                title: "Kitchen/Meal Prep",
+                skills: "Meal prep, plating, packaging, cleaning, dishwashing",
+                interests: "Fighting hunger, feeding children/seniors, disaster survivors",
+                availability: "Monday-Friday (various shifts)",
+                location: "In-person: Reily Foods Kitchen",
+                commitment: "Flexible",
+                contact: "getinvolved@no-hunger.org",
+                website: "https://no-hunger.org/volunteer-faqs/"
+            },
+            {
+                category: "Food Assistance & Community Gardens",
+                organization: "Second Harvest Food Bank",
+                title: "Mobile Market",
+                skills: "Setting up and running the mobile grocery",
+                interests: "Food distribution, community outreach, fighting hunger",
+                availability: "Monday-Friday, 9:30am-12:30pm",
+                location: "In-person (various mobile market locations)",
+                commitment: "Flexible",
+                contact: "getinvolved@no-hunger.org",
+                website: "https://no-hunger.org/volunteer-faqs/"
+            },
+            {
+                category: "Food Assistance & Community Gardens",
+                organization: "SPROUT NOLA",
+                title: "Community Gardening",
+                skills: "Gardening, harvesting, general hands-on skills",
+                interests: "Community food systems, farming, local food access, grassroots organization",
+                availability: "Varies",
+                location: "In-person: Various community gardens",
+                commitment: "Flexible",
+                contact: "mina@sproutnola.org",
+                website: "https://www.sproutnolafarm.org/"
+            },
+            {
+                category: "Food Assistance & Community Gardens",
+                organization: "Trinity Loaves and Fishes",
+                title: "Bagged Lunches Program",
+                skills: "General assistance, meal prep",
+                interests: "Serving the hungry and food-insecure, community building",
+                availability: "Monday-Friday, 8:00am",
+                location: "In-person: Trinity Church campus",
+                commitment: "Flexible",
+                contact: "Inquire via contact info on website",
+                website: "https://trinitynola.com/tlf/"
+            },
+            {
+                category: "Food Assistance & Community Gardens",
+                organization: "lowernine.org",
+                title: "Food Pantry Volunteer",
+                skills: "Unloading food, restocking shelves, client intake, loading groceries, stock management",
+                interests: "Food security, supporting the Lower 9th Ward community",
+                availability: "Saturdays, 9am-2pm",
+                location: "In-person: 1739 Jourdan Avenue, Lower Ninth Ward",
+                commitment: "Flexible",
+                contact: "volunteer@lowernine.org",
+                website: "https://volunteerlouisiana.gov/lower-9th-ward-food-pantry"
+            },
+
+            // Art Programming
+            {
+                category: "Art Programming",
+                organization: "New Orleans Museum of Art (NOMA)",
+                title: "Learning & Engagement Volunteer",
+                skills: "Organizing studio space, preparing materials for art projects",
+                interests: "Art education, engaging with the public, supporting museum programs",
+                availability: "Varies, scheduled shifts",
+                location: "In-person: NOMA facilities",
+                commitment: "Ongoing",
+                contact: "Check website for specific volunteer application",
+                website: "https://noma.org/support/volunteer/"
+            },
+            {
+                category: "Art Programming",
+                organization: "New Orleans Museum of Art (NOMA)",
+                title: "Visitor Experience/Ambassador",
+                skills: "Greeting visitors, wayfinding, assisting with events, answering questions",
+                interests: "Enhancing the visitor experience, customer service, museum support",
+                availability: "Varies (morning 10am-2pm or afternoon 2pm-5pm shifts)",
+                location: "In-person: NOMA & Besthoff Sculpture Garden",
+                commitment: "Ongoing",
+                contact: "volunteer@noma.org",
+                website: "https://noma.org/support/volunteer/"
+            },
+            {
+                category: "Art Programming",
+                organization: "826 New Orleans",
+                title: "Design Cohort Volunteer",
+                skills: "Professional design, illustration, photography, and art skills",
+                interests: "Supporting youth publications, creative storytelling, design projects",
+                availability: "Varies",
+                location: "Flexible (in-person/remote)",
+                commitment: "Flexible",
+                contact: "Apply via online form",
+                website: "https://www.826neworleans.org/volunteer"
+            },
+            {
+                category: "Art Programming",
+                organization: "Friends of the Cabildo",
+                title: "Docent/Tour Guide",
+                skills: "Public speaking, historical interpretation, tour guiding",
+                interests: "Promoting Louisiana history and culture, museum education, public engagement",
+                availability: "Intensive training (100 hours of class time in one month), usually M-W-F and one Saturday",
+                location: "In-person: French Quarter Museums",
+                commitment: "Ongoing",
+                contact: "barbara@friendsofthecabildo.org",
+                website: "https://friendsofthecabildo.org/volunteer-opportunities/"
+            },
+
+            // Special Needs
+            {
+                category: "Special Needs",
+                organization: "GiGi's Playhouse New Orleans",
+                title: "Program Assistant",
+                skills: "Working with children/adults with Down Syndrome, leading activities, mentorship",
+                interests: "Supporting individuals with Down Syndrome, education, therapy, community acceptance",
+                availability: "Varies, check calendar for monthly orientations",
+                location: "In-person: 1023 Ridgewood Drive, Ste 2, Metairie, LA 70001",
+                commitment: "Flexible",
+                contact: "neworleans@gigisplayhouse.org",
+                website: "https://gigisplayhouse.org/neworleans/volunteer/"
+            },
+            {
+                category: "Special Needs",
+                organization: "Easterseals Louisiana",
+                title: "Office/Event Volunteer",
+                skills: "Office work, event support, camp support, administration",
+                interests: "Supporting individuals with disabilities, event planning, office administration",
+                availability: "Varies",
+                location: "In-person: New Orleans office or event locations",
+                commitment: "Flexible",
+                contact: "info@laeasterseals.com",
+                website: "https://www.easterseals.com/louisiana/get-involved/volunteer/"
+            },
+            {
+                category: "Special Needs",
+                organization: "ACEing Autism New Orleans",
+                title: "Tennis Coach/Volunteer",
+                skills: "No tennis experience necessary; mentorship, patience, enthusiasm",
+                interests: "Helping children with autism benefit from social connections and fitness through tennis",
+                availability: "Specific weekly program days, check website for dates",
+                location: "In-person: Tulane Tennis Courts, 31 Janet Yulman Way, New Orleans, LA 70118",
+                commitment: "Ongoing",
+                contact: "Check website",
+                website: "https://aceingautism.org/programs/new-orleans-la/"
+            },
+
+            // Transportation
+            {
+                category: "Transportation",
+                organization: "Meals on Wheels America",
+                title: "Meal Delivery Driver",
+                skills: "Valid driver's license, access to a reliable vehicle, good time management",
+                interests: "Addressing senior hunger and social isolation, community support",
+                availability: "Flexible, can be weekly, once a month, or as needed",
+                location: "In-person: New Orleans communities",
+                commitment: "Flexible",
+                contact: "Apply via online form or local provider",
+                website: "https://www.mealsonwheelsamerica.org/volunteer/"
+            },
+            {
+                category: "Transportation",
+                organization: "New Orleans Mission",
+                title: "General Driver",
+                skills: "Valid driver's license, willingness to drive",
+                interests: "Making pickups, dropping off deliveries, transporting guests and residents",
+                availability: "Varies",
+                location: "In-person: New Orleans",
+                commitment: "Flexible",
+                contact: "volunteer@neworleansmission.org",
+                website: "https://neworleansmission.org/volunteer-form.html"
+            },
+
+            // Women's Health
+            {
+                category: "Women's Health",
+                organization: "Planned Parenthood Gulf Coast",
+                title: "Administrative/Office Support",
+                skills: "Data entry, mailings, filing, special projects",
+                interests: "General administrative support",
+                availability: "Varies (M-F)",
+                location: "In-person: 4636 S. Claiborne, New Orleans, LA 70125",
+                commitment: "Flexible",
+                contact: "https://www.weareplannedparenthood.org/a/lavol",
+                website: "https://www.weareplannedparenthood.org/a/lavol"
+            },
+            {
+                category: "Women's Health",
+                organization: "New Orleans Family Justice Center",
+                title: "Victim Services / Medical Advocacy",
+                skills: "Direct support during forensic medical exams, providing childcare",
+                interests: "Supporting survivors of domestic violence, trauma-informed care, domestic violence prevention",
+                availability: "Under 5 hours, 10-20 hours, 20+ hours per month",
+                location: "In-person: New Orleans Family Justice Center",
+                commitment: "Flexible",
+                contact: "info@nofjc.org",
+                website: "https://www.nofjc.org/volunteer-1"
+            },
+
+            // Harm Reduction and Teens
+            {
+                category: "Harm Reduction and Teens",
+                organization: "CrescentCare",
+                title: "Administrative Support",
+                skills: "Organizational skills, administrative, supporting day-to-day operations",
+                interests: "Flexible, inquire directly",
+                availability: "Flexible, inquire directly",
+                location: "In-person: all 7 locations",
+                commitment: "Flexible",
+                contact: "doreen.tollerson@crescentcare.org",
+                website: "https://www.crescentcare.org/contact/volunteer/"
+            },
+            {
+                category: "Harm Reduction and Teens",
+                organization: "Youth Run NOLA",
+                title: "Running Buddy/Coach",
+                skills: "Positive role model, willingness to run, coaching, mentorship",
+                interests: "Youth leadership, healthy lifestyles, after-school engagement, community building, combating unsafe circumstances",
+                availability: "Twice weekly practices and monthly events (8-month program)",
+                location: "In-person: Various school and community sites",
+                commitment: "Ongoing",
+                contact: "brenna@youthrunnola.org",
+                website: "https://youthrunnola.org/"
+            },
+
+            // Drug Prevention and Substance Abuse
+            {
+                category: "Drug Prevention and Substance Abuse",
+                organization: "Trystereo",
+                title: "Kit Packing Parties",
+                skills: "Hands-on ability, no special skills needed",
+                interests: "Packaging injection supplies, community health, harm reduction",
+                availability: "First Wednesdays, 6:00-8:00 p.m.",
+                location: "In-person: St. Roch Park (near Roman and St. Roch)",
+                commitment: "Flexible",
+                contact: "Fill out online questionnaire",
+                website: "https://trystereo.org/volunteer/"
+            },
+
+            // Coastal Restoration
+            {
+                category: "Coastal Restoration",
+                organization: "Woodlands Conservancy",
+                title: "Tree Planting",
+                skills: "Using shovels or dibbles to plant saplings and trees",
+                interests: "Reforestation, restoring bottomland hardwood forests, trail maintenance",
+                availability: "November - March, check event page for specific dates",
+                location: "In-person: Woodlands Preserve (Belle Chasse, LA)",
+                commitment: "Flexible",
+                contact: "volunteer@woodlandsconservancy.org",
+                website: "https://www.woodlandsconservancy.org/projects-events/volunteer/"
+            },
+            {
+                category: "Coastal Restoration",
+                organization: "Common Ground Relief",
+                title: "Wetland Restoration (Planting)",
+                skills: "Planting bottomland hardwood trees, marsh grasses",
+                interests: "Wetland restoration, protecting coastlines, combating climate change",
+                availability: "Varies, check calendar for upcoming planting days",
+                location: "In-person: New Orleans and Southeast Louisiana wetlands",
+                commitment: "Flexible",
+                contact: "Check website",
+                website: "https://www.commongroundrelief.org/blank-7"
+            }
+        ];
+
+        let filteredOpportunities = opportunities;
+
+        function renderOpportunities(opps) {
+            const container = document.getElementById('opportunitiesContainer');
+            const resultsCount = document.getElementById('resultsCount');
+            
+            resultsCount.textContent = `${opps.length} volunteer opportunities found`;
+            
+            if (opps.length === 0) {
+                container.innerHTML = '<div class="no-results">No opportunities match your criteria. Try adjusting your filters.</div>';
+                return;
+            }
+            
+            container.innerHTML = opps.map(opp => `
+                <div class="opportunity-card">
+                    <div class="category-tag">${opp.category}</div>
+                    <div class="opportunity-title">${opp.title}</div>
+                    <div class="organization">${opp.organization}</div>
+                    
+                    <div class="detail-section">
+                        <div class="detail-label">Skills Needed:</div>
+                        <div class="detail-content">${opp.skills}</div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <div class="detail-label">Interests:</div>
+                        <div class="detail-content">${opp.interests}</div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <div class="detail-label">Availability:</div>
+                        <div class="detail-content">${opp.availability}</div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <div class="detail-label">Location:</div>
+                        <div class="detail-content">${opp.location}</div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <div class="detail-label">Commitment:</div>
+                        <div class="detail-content">${opp.commitment}</div>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <div class="detail-label">Contact:</div>
+                        <div class="detail-content">
+                            ${opp.contact.includes('@') ? 
+                                `<a href="mailto:${opp.contact}" class="contact-link">${opp.contact}</a>` : 
+                                opp.contact
+                            }
+                        </div>
+                        <div style="margin-top: 8px;">
+                            <a href="${opp.website}" target="_blank" class="contact-link">Visit Website</a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterOpportunities() {
+            const category = document.getElementById('category').value;
+            const commitment = document.getElementById('commitment').value;
+            const location = document.getElementById('location').value;
+            const searchText = document.getElementById('searchText').value.toLowerCase();
+
+            filteredOpportunities = opportunities.filter(opp => {
+                const matchesCategory = !category || opp.category === category;
+                const matchesCommitment = !commitment || opp.commitment.toLowerCase().includes(commitment.toLowerCase());
+                const matchesLocation = !location || opp.location.toLowerCase().includes(location.toLowerCase());
+                const matchesSearch = !searchText || 
+                    opp.organization.toLowerCase().includes(searchText) ||
+                    opp.title.toLowerCase().includes(searchText) ||
+                    opp.skills.toLowerCase().includes(searchText) ||
+                    opp.interests.toLowerCase().includes(searchText);
+
+                return matchesCategory && matchesCommitment && matchesLocation && matchesSearch;
+            });
+
+            renderOpportunities(filteredOpportunities);
+        }
+
+        function clearFilters() {
+            document.getElementById('category').value = '';
+            document.getElementById('commitment').value = '';
+            document.getElementById('location').value = '';
+            document.getElementById('searchText').value = '';
+            
+            filteredOpportunities = opportunities;
+            renderOpportunities(filteredOpportunities);
+        }
+
+        // Event listeners
+        document.getElementById('category').addEventListener('change', filterOpportunities);
+        document.getElementById('commitment').addEventListener('change', filterOpportunities);
+        document.getElementById('location').addEventListener('change', filterOpportunities);
+        document.getElementById('searchText').addEventListener('input', filterOpportunities);
+
+        // Initialize
+        renderOpportunities(opportunities);
+    </script>
+</body>
+</html>
