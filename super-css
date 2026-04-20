@@ -1,0 +1,711 @@
+/* ============================================================
+   The Nola Files — Super.so theme
+   Drop-in replacement for: https://sites.super.so/aether/v2/style.css
+   Targets Super.so's Aether DOM hooks (.super-navbar, .notion-*, .super-footer)
+   Applies: Fraunces + Inter + JetBrains Mono, warm paper palette,
+            brass/moss/rust accents (see nolafiles-01..03 mockups).
+   ------------------------------------------------------------
+   Install options:
+   1. Site Settings → Code Injection → Head:
+      <link rel="stylesheet" href="https://<your-host>/nolafiles-super-theme.css">
+      (host this file on Cloudflare Pages, Netlify, GitHub Pages, etc.)
+   2. Or paste the entire file contents into Site Settings → Custom CSS.
+   Either way, Super's default Aether CSS is overridden because these
+   rules load after the theme link and target the same selectors.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ----------------------------------------------------------
+   1. Tokens — Nola Files design system
+   Also overrides Super.so's theme variables.
+   ---------------------------------------------------------- */
+:root{
+  /* Nola Files palette */
+  --nf-ink:#1a1d24;
+  --nf-ink-2:#3a3f4a;
+  --nf-muted:#6a6f7b;
+  --nf-paper:#faf7f2;
+  --nf-cream:#f0e9dc;
+  --nf-rule:#e3ddd0;
+  --nf-brass:#b8874a;
+  --nf-moss:#3f5a3a;
+  --nf-rust:#a14a33;
+  --nf-shadow:0 1px 2px rgba(26,29,36,.04), 0 8px 30px rgba(26,29,36,.06);
+
+  /* Super.so/Aether overrides */
+  --color-primary: var(--nf-ink);
+  --color-text-default: var(--nf-ink);
+  --color-text-light: var(--nf-muted);
+  --color-bg-gray: var(--nf-cream);
+  --color-ui-hover-bg: var(--nf-cream);
+  --color-ui-hover-bg-light: #f5efe3;
+  --color-border-default: var(--nf-rule);
+  --color-accent-bg: var(--nf-cream);
+  --color-card-bg: #ffffff;
+  --color-code-block: #0e1117;
+  --inline-code-bg-color: var(--nf-cream);
+  --link-color: var(--nf-ink);
+
+  --cta-color-bg: var(--nf-ink);
+  --cta-color-text: var(--nf-paper);
+  --cta-padding: 8px 14px;
+  --cta-border-radius: 999px;
+
+  --callout-border-radius: 8px;
+
+  --content-width: 720px;
+  --column-spacing: 40px;
+
+  --collection-card-cover-size-small: 140px;
+  --collection-card-cover-size-medium: 220px;
+  --collection-card-cover-size-large: 320px;
+
+  --navbar-height: 68px;
+  --padding-left-mobile: 22px;
+  --padding-right-mobile: 22px;
+
+  --transition: 160ms cubic-bezier(.2,.6,.2,1);
+}
+
+/* ----------------------------------------------------------
+   2. Base
+   ---------------------------------------------------------- */
+html, body{
+  background: var(--nf-paper) !important;
+  color: var(--nf-ink);
+  font-family:"Inter", system-ui, -apple-system, sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+*::selection{ background: var(--nf-brass); color: var(--nf-paper); }
+
+/* soft warm scrollbar on the content column */
+.notion-root>.notion-column-list>.notion-column:nth-child(2)::-webkit-scrollbar{ width:8px; }
+.notion-root>.notion-column-list>.notion-column:nth-child(2)::-webkit-scrollbar-track{ background: transparent; }
+.notion-root>.notion-column-list>.notion-column:nth-child(2)::-webkit-scrollbar-thumb{
+  background: var(--nf-rule); border-radius: 8px;
+}
+.notion-root>.notion-column-list>.notion-column:nth-child(2)::-webkit-scrollbar-thumb:hover{
+  background: var(--nf-brass);
+}
+
+/* ----------------------------------------------------------
+   3. Navbar (.super-navbar)
+   ---------------------------------------------------------- */
+.super-navbar{
+  background: rgba(250,247,242,.88) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--nf-rule);
+  height: var(--navbar-height);
+  padding: 0 28px;
+}
+.super-navbar__breadcrumbs,
+.super-navbar__logo{
+  font-family:"Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing:-.01em;
+  color: var(--nf-ink);
+}
+.super-navbar__logo:hover{ color: var(--nf-brass); }
+.super-navbar__item{
+  font-family:"Inter", sans-serif;
+  font-size:14px;
+  color: var(--nf-ink-2);
+  font-weight:500;
+  transition: color var(--transition);
+}
+.super-navbar__item:hover{ color: var(--nf-ink); }
+.super-navbar__menu-wrapper{ background: var(--nf-paper); }
+.super-navbar__menu-item-list .super-navbar__item{
+  padding:10px 0; border-bottom:1px solid var(--nf-rule);
+}
+.super-navbar__menu-item-list .super-navbar__item:hover{
+  color: var(--nf-ink); background: transparent;
+}
+.super-navbar__button.super-navbar__menu-open{ color: var(--nf-ink); }
+.super-navbar__cta{
+  background: transparent !important;
+  color: var(--nf-ink) !important;
+  border: 1px solid var(--nf-ink);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 500;
+  font-size: 13px;
+  transition: background var(--transition), color var(--transition);
+}
+.super-navbar__cta:hover{
+  background: var(--nf-ink) !important;
+  color: var(--nf-paper) !important;
+}
+
+/* Search */
+.notion-navbar__search .notion-icon__search path:nth-child(2){ fill: var(--nf-ink-2); }
+.notion-icon__search:hover path:nth-child(2){ fill: var(--nf-brass); }
+.notion-search__wrapper{
+  background: var(--nf-paper); border:1px solid var(--nf-rule); border-radius: 10px;
+}
+.notion-search__box{ background: #ffffff; border-radius:8px; }
+.notion-search__input, .super-search-input{
+  font-family:"Inter", sans-serif; color: var(--nf-ink); background: transparent;
+}
+.notion-search__input::placeholder{ color: var(--nf-muted); }
+.notion-search.open .notion-search__wrapper{ box-shadow: var(--nf-shadow); }
+.notion-search__clear, .notion-search__clear:before, .notion-search__wrapper:before{
+  color: var(--nf-muted);
+}
+
+/* ----------------------------------------------------------
+   4. Page header (.notion-header)
+   ---------------------------------------------------------- */
+.notion-header{
+  padding-top: 56px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--nf-rule);
+  margin-bottom: 40px;
+}
+.notion-header__cover{
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--nf-shadow);
+}
+.notion-header__content{ max-width: var(--content-width); }
+.notion-header__title-wrapper{ gap: 18px; }
+.notion-header__icon-wrapper{
+  background: var(--nf-cream);
+  border: 1px solid var(--nf-rule);
+  border-radius: 10px;
+  padding: 6px;
+}
+.notion-header__icon{ font-size: 40px; }
+.notion-header__title,
+.notion-page__title,
+.notion-page__title.notion-semantic-string,
+.notion-page__title span,
+.notion-page__title .notion-semantic-string,
+.notion-page__title .notion-semantic-string span{
+  font-family:"Fraunces", Georgia, serif !important;
+  font-weight: 500;
+  letter-spacing: -.022em;
+  line-height: 1.04;
+  color: var(--nf-ink);
+  font-size: clamp(36px, 5vw, 60px);
+}
+
+/* ----------------------------------------------------------
+   5. Page body & layout
+   ---------------------------------------------------------- */
+.notion-root{
+  padding-left: 24px;
+  padding-right: 24px;
+}
+.notion-root.has-footer{ padding-bottom: 40px; }
+.notion-page{ padding: 0; }
+.notion-page>div{
+  border-radius: 8px;
+  padding: 12px 14px;
+  transition: background var(--transition);
+}
+.notion-page>div:hover{ background: var(--nf-cream); }
+
+/* Two-column split (sidebar + content) */
+.notion-column-list{ gap: var(--column-spacing); }
+.notion-column-list:first-child{ border-bottom: 1px solid var(--nf-rule); }
+.notion-column{ padding: 0; }
+.notion-root>.notion-column-list>.notion-column:nth-child(1){
+  padding-top: 32px;
+  padding-right: 16px;
+  border-right: 1px solid var(--nf-rule);
+  font-family:"Inter", sans-serif;
+  font-size: 14px;
+}
+.notion-root>.notion-column-list>.notion-column:nth-child(2){
+  padding-top: 40px;
+  padding-bottom: 60px;
+  padding-left: 8px;
+}
+.notion-root>.notion-column-list>.notion-column:nth-child(2) .notion-text:first-child{
+  font-family:"Fraunces", Georgia, serif;
+  font-size: 22px;
+  line-height: 1.4;
+  font-style: italic;
+  color: var(--nf-ink-2);
+}
+.notion-root>.notion-column-list>.notion-column:nth-child(2) .notion-text .color-gray{
+  color: var(--nf-muted) !important;
+}
+
+/* Sidebar-nested page list (left column) */
+.notion-root>.notion-column-list .notion-column-list:last-child{ gap: 0; }
+.notion-root>.notion-column-list .notion-column-list:last-child .notion-column{
+  padding: 0;
+}
+.notion-root>.notion-column-list .notion-column-list:last-child .notion-column .notion-page{
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.notion-root>.notion-column-list .notion-column-list:last-child .notion-column a{
+  color: var(--nf-ink-2);
+  border: none;
+}
+.notion-root>.notion-column-list .notion-column-list:last-child .notion-column a:hover{
+  color: var(--nf-ink);
+}
+.notion-root>.notion-column-list .notion-column-list:last-child .notion-column div p span span span{
+  font-family:"JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: .06em;
+  color: var(--nf-muted);
+  text-transform: uppercase;
+}
+.notion-root>.notion-column-list .notion-column-list:last-child .notion-column .highlighted-color.color-gray{
+  color: var(--nf-muted);
+}
+.notion-column-list:first-child .page-active{
+  background: var(--nf-ink) !important;
+  color: var(--nf-paper) !important;
+  border-radius: 6px;
+}
+.notion-column-list:first-child .page-icon-active{ filter: invert(1); }
+
+/* ----------------------------------------------------------
+   6. Typography
+   ---------------------------------------------------------- */
+p, .notion-text__content, .notion-semantic-string{
+  font-family:"Fraunces", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.68;
+  color: var(--nf-ink);
+}
+p>span>span>a, .notion-semantic-string .link{
+  color: var(--nf-ink);
+  border-bottom: 1px solid rgba(26,29,36,.25);
+  text-decoration: none;
+  transition: border-color var(--transition);
+}
+p>span>span>a:hover, .notion-semantic-string .link:hover{
+  border-color: var(--nf-brass);
+}
+.notion-semantic-string.code{
+  font-family:"JetBrains Mono", ui-monospace, monospace;
+  font-size: .88em;
+  background: var(--nf-cream);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--nf-ink);
+}
+h1.notion-heading,
+h1.notion-heading .notion-semantic-string{
+  font-family:"Fraunces", Georgia, serif !important;
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 1.1;
+  letter-spacing: -.018em;
+  margin-top: 48px;
+  margin-bottom: 14px;
+  color: var(--nf-ink);
+}
+h2.notion-heading{
+  font-family:"Fraunces", Georgia, serif !important;
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.18;
+  letter-spacing: -.012em;
+  margin-top: 40px;
+  margin-bottom: 10px;
+  color: var(--nf-ink);
+}
+h3.notion-heading{
+  font-family:"Fraunces", Georgia, serif !important;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.25;
+  margin-top: 28px;
+  margin-bottom: 8px;
+  color: var(--nf-ink);
+}
+.notion-caption{
+  font-family:"JetBrains Mono", monospace;
+  font-size: 11.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--nf-muted);
+  margin-top: 8px;
+}
+
+/* Tweets — match the paper feel */
+.static-tweet, .static-tweet-body{
+  background: #ffffff;
+  border: 1px solid var(--nf-rule);
+  border-radius: 10px;
+  color: var(--nf-ink);
+  font-family:"Inter", sans-serif;
+}
+
+/* ----------------------------------------------------------
+   7. Callouts
+   ---------------------------------------------------------- */
+.notion-callout{
+  background: var(--nf-cream);
+  border-radius: var(--callout-border-radius);
+  padding: 20px 22px;
+  gap: 16px;
+  font-family:"Inter", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--nf-ink-2);
+}
+.notion-callout.border{
+  border: 1px solid var(--nf-rule);
+}
+.notion-callout__icon{
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--nf-ink);
+  color: var(--nf-paper);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.notion-callout__content{ color: var(--nf-ink-2); }
+.notion-callout__content .notion-link{
+  color: var(--nf-ink);
+  border-bottom: 1px solid rgba(26,29,36,.3);
+}
+.notion-callout__content .notion-link:hover{ border-color: var(--nf-brass); }
+.notion-callout .notion-image.page-width,
+.notion-image.page-width{ border-radius: 8px; }
+
+.notion-root>.notion-callout>.notion-callout__content>.notion-text:nth-child(2) p span{
+  font-family:"Fraunces", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* ----------------------------------------------------------
+   8. Lists & quotes
+   ---------------------------------------------------------- */
+ul>.notion-list-item:before{
+  color: var(--nf-brass);
+  content:"▪";
+}
+.notion-quote{
+  font-family:"Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.3;
+  border-left: 3px solid var(--nf-rust);
+  padding: 6px 0 6px 22px;
+  color: var(--nf-ink);
+  background: transparent;
+  margin: 28px 0;
+}
+.notion-quote.bg-gray   { border-left-color: var(--nf-muted); background: var(--nf-cream); padding: 18px 22px; }
+.notion-quote.bg-brown  { border-left-color: var(--nf-brass); background: #f3ead6; padding: 18px 22px; }
+.notion-quote.bg-orange { border-left-color: var(--nf-brass); background: #f4e6cb; padding: 18px 22px; }
+.notion-quote.bg-yellow { border-left-color: #c79a2d; background: #f4ead0; padding: 18px 22px; }
+.notion-quote.bg-green  { border-left-color: var(--nf-moss); background: #e3ecdc; padding: 18px 22px; }
+.notion-quote.bg-blue   { border-left-color: #3b5770; background: #dfe6ed; padding: 18px 22px; }
+.notion-quote.bg-purple { border-left-color: #5c4878; background: #e5dee8; padding: 18px 22px; }
+.notion-quote.bg-red    { border-left-color: var(--nf-rust); background: #efd9d2; padding: 18px 22px; }
+.notion-quote.bg-pink   { border-left-color: #a94a6d; background: #ebd6dd; padding: 18px 22px; }
+
+/* ----------------------------------------------------------
+   9. Code
+   ---------------------------------------------------------- */
+pre{
+  background: var(--color-code-block);
+  color: #e6e6e6;
+  border: 1px solid #161a20;
+  border-radius: 8px;
+  padding: 18px 20px;
+  font-family:"JetBrains Mono", ui-monospace, monospace;
+  font-size: 13.5px;
+  line-height: 1.58;
+  overflow: auto;
+}
+
+/* ----------------------------------------------------------
+   10. Embeds & images
+   ---------------------------------------------------------- */
+.notion-embed{
+  border: 1px solid var(--nf-rule);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--nf-shadow);
+}
+.notion-embed__container>iframe{ border: 0; display: block; }
+.notion-image{ border-radius: 8px; overflow: hidden; }
+.notion-image img{ border-radius: 8px; }
+
+/* ----------------------------------------------------------
+   11. Table of contents
+   ---------------------------------------------------------- */
+.notion-table-of-contents{
+  border-left: 1px solid var(--nf-rule);
+  padding-left: 18px;
+  font-family:"Inter", sans-serif;
+}
+.notion-table-of-contents__item{
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--nf-ink-2);
+  transition: color var(--transition);
+}
+.notion-table-of-contents__item .notion-semantic-string{
+  font-family:"Inter", sans-serif !important;
+  font-size: 13px;
+  color: inherit;
+}
+.notion-table-of-contents__item a div{ color: inherit; }
+.notion-table-of-contents__item:hover{ color: var(--nf-ink); }
+
+/* ----------------------------------------------------------
+   12. Collections (gallery, list, board, table)
+   ---------------------------------------------------------- */
+.notion-collection{ margin: 32px 0; }
+.notion-collection__header{
+  font-family:"JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--nf-muted);
+  border-bottom: 1px solid var(--nf-rule);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+/* Gallery */
+.notion-collection-gallery{
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.notion-collection-gallery.large{
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+}
+.notion-collection-gallery.medium{
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.notion-collection-gallery>.notion-collection-card,
+.notion-collection-gallery.large>.notion-collection-card,
+.notion-collection-gallery.medium>.notion-collection-card{
+  background: #ffffff;
+  border: 1px solid var(--nf-rule);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--nf-shadow);
+  transition: transform var(--transition), border-color var(--transition);
+}
+.notion-collection-gallery>.notion-collection-card:hover{
+  transform: translateY(-2px);
+  border-color: var(--nf-brass);
+}
+
+.notion-collection-card__cover,
+.notion-collection-card__cover.medium,
+.notion-collection-card__cover.large{
+  background: var(--nf-cream);
+  border-bottom: 1px solid var(--nf-rule);
+  overflow: hidden;
+}
+.notion-collection-card__cover.medium{ height: var(--collection-card-cover-size-medium); }
+.notion-collection-card__cover.large{ height: var(--collection-card-cover-size-large); }
+.notion-collection-card__cover.medium>div,
+.notion-collection-card__cover.large>div{ height: 100%; }
+.notion-collection-card__cover img,
+.notion-collection-card__cover.medium img,
+.notion-collection-card__cover.large img{ object-fit: cover; width: 100%; height: 100%; }
+
+.notion-collection-card__content,
+.gallery .notion-collection-card__content{
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.notion-collection-card.gallery .notion-property__title .notion-semantic-string,
+.notion-property__title,
+.gallery .notion-property__title{
+  font-family:"Fraunces", Georgia, serif !important;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -.008em;
+  color: var(--nf-ink);
+}
+.gallery .notion-property__title .notion-property__title__icon-wrapper{
+  display: none;
+}
+.notion-collection-card__property,
+.notion-collection-card__property-list{
+  font-family:"Inter", sans-serif;
+  font-size: 13px;
+  color: var(--nf-muted);
+}
+.notion-collection-card__property-list{ gap: 10px; }
+
+/* List collection */
+.notion-collection-list{ border-top: 1px solid var(--nf-rule); }
+.notion-collection-list__item{
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--nf-rule);
+  transition: background var(--transition);
+  font-family:"Inter", sans-serif;
+}
+.notion-collection-list__item:hover{ background: var(--nf-cream); }
+
+/* Board collection */
+.notion-collection-board{ gap: 18px; }
+.notion-collection-card.board{
+  background: #ffffff;
+  border: 1px solid var(--nf-rule);
+  border-radius: 8px;
+  box-shadow: var(--nf-shadow);
+  transition: transform var(--transition);
+}
+.notion-collection-card.board:hover{ transform: translateY(-2px); border-color: var(--nf-brass); }
+
+/* Table */
+.notion-collection-table,
+.notion-collection-table__wrapper{
+  border: 1px solid var(--nf-rule);
+  border-radius: 8px;
+  overflow: hidden;
+  font-family:"Inter", sans-serif;
+  font-size: 14px;
+}
+.notion-collection-table th,
+.notion-collection-table__head-cell.title{
+  background: var(--nf-cream);
+  font-family:"JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--nf-muted);
+  font-weight: 500;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--nf-rule);
+}
+.notion-collection-table td,
+.notion-collection-table__cell{
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--nf-rule);
+  color: var(--nf-ink);
+  vertical-align: top;
+}
+.notion-collection-table td:hover{ background: var(--nf-cream); }
+td, th{ border-color: var(--nf-rule); }
+
+/* ----------------------------------------------------------
+   13. Toggles
+   ---------------------------------------------------------- */
+.notion-toggle{
+  border-top: 1px solid var(--nf-rule);
+  border-bottom: 1px solid var(--nf-rule);
+  padding: 12px 0;
+  margin: 10px 0;
+  font-family:"Inter", sans-serif;
+}
+.notion-toggle.bg-brown{
+  background: #f3ead6;
+  border-radius: 8px;
+  padding: 14px 18px;
+  border: 1px solid var(--nf-rule);
+}
+
+/* ----------------------------------------------------------
+   14. Breadcrumbs & secondary nav
+   ---------------------------------------------------------- */
+.notion-breadcrumb__item:hover{ color: var(--nf-brass); }
+
+.super-navigation-menu__item{
+  font-family:"Inter", sans-serif;
+  font-size: 14px;
+  color: var(--nf-ink-2);
+  border-radius: 6px;
+  padding: 8px 12px;
+  transition: background var(--transition), color var(--transition);
+}
+.super-navigation-menu__item:hover{ background: var(--nf-cream); color: var(--nf-ink); }
+.super-navigation-menu__list-header{
+  font-family:"JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--nf-muted);
+  padding: 14px 12px 8px;
+}
+.super-navigation-menu__item svg,
+.super-navigation-menu__list-header svg:first-child,
+.super-navigation-menu__list .super-navigation-menu__item svg,
+.super-navigation-menu__list-items .super-navigation-menu__item svg{
+  color: var(--nf-muted);
+}
+
+/* ----------------------------------------------------------
+   15. Footer
+   ---------------------------------------------------------- */
+.super-footer{
+  background: var(--nf-ink);
+  color: var(--nf-paper);
+  border-top: 1px solid var(--nf-ink);
+  padding: 36px 28px;
+  font-family:"Inter", sans-serif;
+  font-size: 13px;
+}
+.super-footer a{
+  color: rgba(250,247,242,.7);
+  border-bottom: 1px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+.super-footer a:hover{ color: var(--nf-paper); border-bottom-color: var(--nf-brass); }
+
+/* ----------------------------------------------------------
+   16. Responsive (mirrors Aether's breakpoints)
+   ---------------------------------------------------------- */
+@media all and (min-width: 861px){
+  .notion-root{ max-width: 1160px; margin: 0 auto; }
+}
+
+@media all and (max-width: 1100px){
+  .notion-header__title,
+  .notion-page__title{
+    font-size: clamp(32px, 5vw, 48px);
+  }
+  h1.notion-heading{ font-size: 30px; }
+  h2.notion-heading{ font-size: 24px; }
+}
+
+@media all and (max-width: 860px){
+  :root{ --content-width: 100%; --column-spacing: 20px; }
+  .super-navbar{ padding: 0 var(--padding-left-mobile); }
+  .notion-root{ padding-left: var(--padding-left-mobile); padding-right: var(--padding-right-mobile); }
+  .notion-root>.notion-column-list>.notion-column:nth-child(1){
+    border-right: 0;
+    border-bottom: 1px solid var(--nf-rule);
+    padding-right: 0;
+    padding-bottom: 24px;
+  }
+  .notion-root>.notion-column-list>.notion-column:nth-child(2){ padding-left: 0; }
+  .notion-collection-gallery{ grid-template-columns: 1fr; }
+}
+
+@media all and (max-width: 764px){
+  .notion-header{ padding-top: 32px; padding-bottom: 20px; margin-bottom: 28px; }
+  .notion-header__title,
+  .notion-page__title{ font-size: 36px; line-height: 1.08; }
+  h1.notion-heading{ font-size: 26px; margin-top: 32px; }
+  h2.notion-heading{ font-size: 22px; margin-top: 28px; }
+  p, .notion-text__content{ font-size: 17px; }
+  .notion-quote{ font-size: 20px; padding-left: 16px; }
+  .super-footer{ padding: 28px 22px; }
+}
+
+/* ----------------------------------------------------------
+   End — The Nola Files
+   ---------------------------------------------------------- */
